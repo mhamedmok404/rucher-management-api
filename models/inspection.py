@@ -1,8 +1,10 @@
-from pydantic import BaseModel
+from sqlalchemy import Column, Integer, String
+from db import Base
 
-class inspection(BaseModel):
-    id : int 
-    ruche_id : int
-    date : str
-    etat : str
-    observation : str
+class inspection(Base):
+    __tablename__ = "inspections"
+    id = Column(Integer, primary_key=True, index=True)
+    ruche_id = Column(Integer)
+    date = Column(String(50))
+    etat = Column(String(100))
+    observation = Column(String(255))

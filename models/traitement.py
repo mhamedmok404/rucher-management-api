@@ -1,8 +1,10 @@
-from pydantic import BaseModel
+from sqlalchemy import Column, Integer, String
+from db import Base
 
-class traitement(BaseModel):
-    id : int
-    ruche_id : int
-    type_traitement: str
-    date :str
-    description :str
+class traitement(Base):
+    __tablename__ = "traitements"
+    id = Column(Integer, primary_key=True, index=True)
+    ruche_id = Column(Integer)
+    type_traitement = Column(String(100))
+    date = Column(String(50))
+    description = Column(String(255))
